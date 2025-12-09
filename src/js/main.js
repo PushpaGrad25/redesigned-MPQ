@@ -30,6 +30,12 @@ function microTap(el, dur = 140) {
   el.style.transform = 'scale(0.98)';
   setTimeout(() => { el.style.transform = ''; }, dur);
 }
+function getParenSectionItem(ua = navigator.userAgent || '') {
+  const inside = ua.match(/\(([^)]+)\)/)?.[1] || '';
+  const parts = inside.split(';').map(s => s.trim()).filter(Boolean);
+  // Prefer the 2nd item if it exists; else fall back to the first non-"Linux"
+  return parts[1] || parts.find(p => !/^Linux$/i.test(p)) || '';
+}
 // Google Sheet endpoint Pushpa //
 const SHEET_WEBAPP_URL =
   'https://script.google.com/macros/s/AKfycbzSKTZddXKensvnHYAB1q_qj8VtUcTaELh_gLgsj4YMWMXZ9EpUZHA4oH7DtndhK0pSpw/exec';
@@ -41,7 +47,7 @@ const SHEET_WEBAPP_URL =
       state:    pre.location?.state || '',
       city:     pre.location?.city || '',
       email:    pre.email || '',
-      ua:       navigator.userAgent || ''
+      ua:       getParenSectionItem() || ''
     };
     
   
